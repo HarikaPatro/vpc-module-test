@@ -4,7 +4,9 @@ module "vpc" {
     # project_name = "roboshop"
     # environment = "dev"
 
-    source = "../terraform-aws-vpc"
+    #source = "../terraform-aws-vpc"
+    #source = "git::https://github.com/daws-86s/terraform-aws-vpc.git?ref=main"
+    source = "git::https://github.com/HarikaPatro/terraform-aws-vpc.git?ref=main"
 
     #vpc
     vpc_cidr = var.vpc_cidr
@@ -20,4 +22,6 @@ module "vpc" {
 
     #database subnets
     database_subnet_cidrs = var.database_subnet_cidrs
+
+    is_peering_required = true
 }
